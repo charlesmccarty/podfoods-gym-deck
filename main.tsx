@@ -5,15 +5,8 @@ import './src/index.css'
 import { SlideStage } from './src/components/SlideStage'
 import { colors, font } from './src/theme'
 
-import {
-  Cover, Journey, Intelligence,
-  Payments, RevenueStreams, Close,
-} from './slides'
-import {
-  ConsumerShift, Fragmented, Imagine, Anywhere, MediaConverts, RealTime,
-  BrightBlue, IntegratedPlatform, PlanBookReport,
-} from './opening'
-import { GymOffering, GymNetwork, UnitEconomics, GymOpportunity } from './gym'
+import { Cover, Close } from './slides'
+import { GymOffering, GymNetwork, TrainerProgramme, UnitEconomics, GymOpportunity } from './gym'
 import { Europa, Hyperion, Blinx, Callisto } from './machines'
 
 /**
@@ -21,25 +14,13 @@ import { Europa, Hyperion, Blinx, Callisto } from './machines'
  */
 const slides: ReactNode[] = [
   <Cover />,
-  <ConsumerShift />,
-  <Fragmented />,
-  <Imagine />,
-  <Anywhere />,
-  <MediaConverts />,
-  <RealTime />,
-  <Journey />,
-  <BrightBlue />,
-  <IntegratedPlatform />,
   <GymOffering />,
   <GymNetwork />,
   <Europa />,
   <Hyperion />,
   <Blinx />,
   <Callisto />,
-  <PlanBookReport />,
-  <Intelligence />,
-  <Payments />,
-  <RevenueStreams />,
+  <TrainerProgramme />,
   <UnitEconomics />,
   <GymOpportunity />,
   <Close />,

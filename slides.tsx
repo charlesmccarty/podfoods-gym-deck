@@ -39,7 +39,7 @@ export function Cover() {
       <motion.div variants={fadeIn} style={{ position: 'absolute', top: 90, left: 140, zIndex: 4 }}><BrandLogo /></motion.div>
 
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', maxWidth: 1180 }}>
-        <motion.div variants={riseIn}><Eyebrow>Bright.Blue &times; Gyms</Eyebrow></motion.div>
+        <motion.div variants={riseIn}><Eyebrow>Bright.Blue &times; Health &amp; Fitness</Eyebrow></motion.div>
         <motion.h1 variants={riseIn} style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 108, lineHeight: 1.02, letterSpacing: -2.5, margin: '28px 0 0' }}>
           Connected Retail,<br />Built for <GradientText>Health &amp; Fitness</GradientText>
         </motion.h1>
@@ -340,7 +340,7 @@ export function Close() {
           <BrandSymbol style={{ height: 118, position: 'relative', filter: 'drop-shadow(0 0 50px rgba(24,62,246,.85))' }} />
         </motion.div>
 
-        <motion.div variants={riseIn}><Eyebrow style={{ justifyContent: 'center' }}>Bright.Blue &times; Gyms</Eyebrow></motion.div>
+        <motion.div variants={riseIn}><Eyebrow style={{ justifyContent: 'center' }}>Bright.Blue &times; Health &amp; Fitness</Eyebrow></motion.div>
 
         <motion.h2 variants={riseIn} style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 104, lineHeight: 1.04, letterSpacing: -2.2, margin: '30px 0 0', maxWidth: 1500 }}>
           The Future of<br /><GradientText>Connected Retail</GradientText>

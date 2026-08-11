@@ -2,13 +2,13 @@ import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import {
   ShoppingCart, MonitorPlay, CalendarCheck, Megaphone, Dumbbell, Sparkles,
-  Users, Store, TrendingUp,
+  Banknote, Wrench, Clock3, Truck, Smartphone, BarChart3,
 } from 'lucide-react'
 import { Slide } from './src/components/Slide'
 import { Eyebrow, GradientText, IconChip } from './src/components/elements'
 import { riseIn, scaleIn } from './src/components/anim'
 import { colors, font, gradient, radius } from './src/theme'
-import { Footer, SideMedia, h2Style, leadStyle } from './common'
+import { Footer, SideMedia, h2Style, leadStyle, coverVeil } from './common'
 
 /* ═══════════════════════════════════════════════ Built for health & fitness */
 
@@ -74,49 +74,175 @@ export function GymOffering() {
   )
 }
 
-/* ═════════════════════════════════════════════════════ The Gym Group rollout */
+/* ══════════════════════════════════════════ Case study · The Gym Group estate */
 
-const ROLLOUT_STATS = [
-  { v: '575', l: 'Connected machines live' },
-  { v: '252', l: 'Gym venues nationwide' },
-  { v: '~1M', l: 'Members reached' },
+const CASE_SECTIONS = [
+  {
+    icon: Truck,
+    label: 'Deployment',
+    body: 'Connected retail rolled out nationally with Selecta UK handling logistics, servicing and stock management at every site.',
+  },
+  {
+    icon: Smartphone,
+    label: 'Member experience',
+    body: 'Touchscreen browsing across performance nutrition, hydration and gym essentials. Virtual product slots extend the range to home delivery and subscriptions.',
+  },
+  {
+    icon: BarChart3,
+    label: 'Operator visibility',
+    body: 'Real-time analytics on product performance and member behaviour, so the range in each club is tuned to local demand.',
+  },
+]
+
+const CASE_RESULTS = [
+  { v: '575', l: 'Machines live' },
+  { v: '252', l: 'Clubs nationwide' },
+  { v: '~1M', l: 'Members served' },
   { v: '24/7', l: 'Unattended retail' },
 ]
 
+const CASE_BRANDS = ['Huel', 'Applied Nutrition', 'Cellucor', 'Vitamin Well', 'Barebells', 'Nocco']
+
 export function GymNetwork() {
   return (
-    <Slide padded={false}>
-      <SideMedia
-        src="Europa/Bright-Blue_Red-Bull_Campaign_The-Gym-Group_Photo_02.jpg"
-        side="right"
-        position="center 40%"
-      />
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', zIndex: 3, maxWidth: '52%', padding: '96px 60px 96px 140px' }}>
-        <div>
-          <motion.div variants={riseIn}><Eyebrow>Live network</Eyebrow></motion.div>
-          <motion.h2 variants={riseIn} style={{ ...h2Style, fontSize: 68 }}>
-            The Gym Group <GradientText>nationwide rollout.</GradientText>
-          </motion.h2>
-          <motion.p variants={riseIn} style={{ ...leadStyle, fontSize: 26 }}>
-            Bright.Blue and Selecta UK have deployed next-generation connected retail across the UK&apos;s leading low-cost fitness operator — with virtual product slots, home delivery and real-time analytics at every site.
+    <Slide>
+      <motion.div variants={riseIn}><Eyebrow>Case study</Eyebrow></motion.div>
+      <motion.h2 variants={riseIn} style={{ ...h2Style, fontSize: 64 }}>
+        The Gym Group <GradientText>national estate.</GradientText>
+      </motion.h2>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: 56, flex: 1, minHeight: 0, marginTop: 36 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+          <motion.p variants={riseIn} style={{ fontSize: 23, lineHeight: 1.5, color: colors.textMuted, margin: 0 }}>
+            The largest gym estate in the UK, running connected retail nationwide.
           </motion.p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20, marginTop: 40 }}>
-            {ROLLOUT_STATS.map((s) => (
-              <motion.div
-                key={s.l}
-                variants={riseIn}
-                style={{ background: colors.surface, border: `1px solid ${colors.border}`, borderRadius: radius.md, padding: '24px 28px' }}
-              >
-                <div style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 44, letterSpacing: -1, color: colors.cyan }}>{s.v}</div>
-                <div style={{ fontSize: 18, color: colors.textMuted, marginTop: 6 }}>{s.l}</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: 30 }}>
+            {CASE_SECTIONS.map((s) => (
+              <motion.div key={s.label} variants={riseIn} style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+                <IconChip icon={s.icon} size={52} tone="gradient" />
+                <div>
+                  <div style={{ fontFamily: font.body, fontSize: 15, fontWeight: 700, letterSpacing: 2.2, textTransform: 'uppercase', color: colors.cyan }}>
+                    {s.label}
+                  </div>
+                  <div style={{ fontSize: 20, color: colors.textMuted, marginTop: 7, lineHeight: 1.45 }}>{s.body}</div>
+                </div>
               </motion.div>
             ))}
           </div>
 
-          <motion.p variants={riseIn} style={{ marginTop: 32, fontSize: 20, color: colors.textMuted, lineHeight: 1.5, maxWidth: 640 }}>
-            Featured ranges include Huel, Applied Nutrition, Cellucor, Vitamin Well, Barebells, Nocco and more — curated for performance nutrition and hydration.
+          <motion.div variants={riseIn} style={{ marginTop: 'auto', paddingTop: 26 }}>
+            <div style={{ fontFamily: font.body, fontSize: 15, fontWeight: 700, letterSpacing: 2.2, textTransform: 'uppercase', color: colors.textFaint }}>
+              Brands in range
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+              {CASE_BRANDS.map((b) => (
+                <span
+                  key={b}
+                  style={{
+                    fontFamily: font.body, fontSize: 18, fontWeight: 600, color: colors.textMuted,
+                    border: `1px solid ${colors.border}`, borderRadius: radius.pill, padding: '8px 18px',
+                  }}
+                >
+                  {b}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, minWidth: 0 }}>
+          <motion.div
+            variants={scaleIn}
+            style={{
+              flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: 'hidden',
+              border: `1px solid ${colors.border}`,
+              backgroundImage: 'url("Europa/Bright-Blue_Red-Bull_Campaign_The-Gym-Group_Photo_02.jpg")',
+              backgroundSize: 'cover', backgroundPosition: 'center 40%',
+            }}
+          />
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
+            {CASE_RESULTS.map((s) => (
+              <motion.div
+                key={s.l}
+                variants={riseIn}
+                style={{ background: colors.surface, border: `1px solid ${colors.border}`, borderRadius: radius.md, padding: '20px 16px', textAlign: 'center' }}
+              >
+                <div style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 40, letterSpacing: -1, color: colors.cyan, lineHeight: 1 }}>{s.v}</div>
+                <div style={{ fontSize: 15, color: colors.textMuted, marginTop: 8, lineHeight: 1.3 }}>{s.l}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </Slide>
+  )
+}
+
+/* ═══════════════════════════════════════════════════════ Trainer programme */
+
+const TRAINER_POINTS = [
+  {
+    icon: Dumbbell,
+    text: <>Sessions, classes and bundles &mdash; <b style={{ color: colors.text }}>priced and sold by the trainer</b>.</>,
+  },
+  {
+    icon: Banknote,
+    text: <>Commission on <b style={{ color: colors.text }}>every product</b> in the plan.</>,
+  },
+  {
+    icon: Smartphone,
+    text: <>Sold <b style={{ color: colors.text }}>at the machine and in the app</b>, tracked live.</>,
+  },
+]
+
+// The app screens carry their own headlines, so they run uncaptioned.
+const TRAINER_SCREENS = [
+  'trainer/trainer-dashboard.jpeg',
+  'trainer/trainer-plan.jpeg',
+  'trainer/trainer-bundle.jpeg',
+]
+
+export function TrainerProgramme() {
+  return (
+    <Slide>
+      <div style={{ display: 'grid', gridTemplateColumns: '0.78fr 1.62fr', gap: 40, flex: 1, minHeight: 0, alignItems: 'center' }}>
+        <div style={{ minWidth: 0 }}>
+          <motion.div variants={riseIn}><Eyebrow>Trainer programme</Eyebrow></motion.div>
+          <motion.h2 variants={riseIn} style={{ ...h2Style, fontSize: 54 }}>
+            Your trainers sell.<br /><GradientText>Everyone earns.</GradientText>
+          </motion.h2>
+          <motion.p variants={riseIn} style={{ ...leadStyle, fontSize: 21, marginTop: 18 }}>
+            Trainers package their sessions, classes and product bundles, then sell them at the machine and in the Bright.Coach app.
           </motion.p>
+
+          <div style={{ marginTop: 30, display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {TRAINER_POINTS.map((p, i) => (
+              <motion.div key={i} variants={riseIn} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                <IconChip icon={p.icon} size={48} tone="gradient" />
+                <span style={{ fontSize: 20, color: colors.textMuted, lineHeight: 1.4 }}>{p.text}</span>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.p variants={riseIn} style={{ marginTop: 30, color: colors.cyan, fontWeight: 700, fontSize: 22, fontFamily: font.heading, lineHeight: 1.35 }}>
+            Better-earning trainers stay longer.
+          </motion.p>
+        </div>
+
+        {/* The screens are the sell — no frame, they carry their own dark background. */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, alignItems: 'center', minWidth: 0 }}>
+          {TRAINER_SCREENS.map((src) => (
+            <motion.img
+              key={src}
+              variants={scaleIn}
+              src={src}
+              alt=""
+              style={{ width: '100%', height: 'auto', display: 'block', borderRadius: radius.md }}
+            />
+          ))}
         </div>
       </div>
       <Footer />
@@ -136,13 +262,13 @@ type EconRow = { label: string; values: [string, string, string]; bold?: boolean
 
 const ECON_ROWS: EconRow[] = [
   { label: 'Unit sales / month', values: ['500', '850', '1,250'] },
-  { label: 'Physical sales (@ $4)', values: ['$2,000', '$3,400', '$5,000'] },
-  { label: 'Listing fees', values: ['$670', '$670', '$670'] },
-  { label: 'Retail media', values: ['$201', '$201', '$201'] },
-  { label: 'DOOH', values: ['$134', '$134', '$134'] },
-  { label: 'Total gross revenue', values: ['$3,005', '$4,405', '$6,005'], bold: true },
-  { label: 'Venue share rate', values: ['10%', '15%', '20%'], pct: true },
-  { label: 'Venue revenue share', values: ['$301', '$661', '$1,201'], bold: true },
+  { label: 'Physical sales / month (@ $4)', values: ['$2,000', '$3,400', '$5,000'] },
+  { label: 'Listing fees / month', values: ['$670', '$670', '$670'] },
+  { label: 'Retail media / month', values: ['$201', '$201', '$201'] },
+  { label: 'DOOH / month', values: ['$134', '$134', '$134'] },
+  { label: 'Total gross revenue / month', values: ['$3,005', '$4,405', '$6,005'], bold: true },
+  { label: 'Average venue share', values: ['10%', '15%', '20%'], pct: true },
+  { label: 'Venue revenue share / month', values: ['$301', '$661', '$1,201'], bold: true },
 ]
 
 const headCell: CSSProperties = {
@@ -169,7 +295,7 @@ export function UnitEconomics() {
           Bright.Blue Gym Tiered Unit Economics <span style={{ color: colors.textMuted }}>(USD)</span>
         </div>
         <div style={{ marginTop: 10, fontSize: 22, fontWeight: 700, color: colors.cyan }}>
-          Per machine / per month &middot; $4.00 basket
+          Based on Bright.Blue&apos;s current UK gym estate numbers and converted to USD
         </div>
       </motion.div>
 
@@ -206,9 +332,11 @@ export function UnitEconomics() {
         ))}
       </motion.div>
 
-      <motion.p variants={riseIn} style={{ marginTop: 20, fontSize: 17, color: colors.textFaint, textAlign: 'center' }}>
-        Average basket value based on UK gym estate, converted at 1.34 FX rate
-      </motion.p>
+      <motion.div variants={riseIn} style={{ marginTop: 20, textAlign: 'center' }}>
+        <p style={{ margin: 0, fontSize: 17, color: colors.textMuted, fontWeight: 600 }}>
+          Commissions are club by club and subject to commercial agreements with each specific venue
+        </p>
+      </motion.div>
       <Footer />
     </Slide>
   )
@@ -217,31 +345,49 @@ export function UnitEconomics() {
 /* ═══════════════════════════════════════════════════════ Opportunity for gyms */
 
 const GYM_OPPORTUNITY = [
-  { icon: Users, text: <>Reach <b style={{ color: colors.text }}>~1M members</b> in high-dwell fitness environments.</> },
-  { icon: Store, text: <>Product placement, retail media and sampling <b style={{ color: colors.text }}>at point of sale</b>.</> },
-  { icon: TrendingUp, text: <>Real-time analytics, engagement and <b style={{ color: colors.text }}>closed-loop attribution</b>.</> },
+  {
+    icon: Banknote,
+    title: 'Three revenue lines, one machine',
+    desc: 'Retail sales, listing fees and on-screen media — you take a share of all of it.',
+  },
+  {
+    icon: Wrench,
+    title: 'Nothing lands on your team',
+    desc: 'We install, stock, service and support. No rotas, no stock counts, no extra headcount.',
+  },
+  {
+    icon: Clock3,
+    title: 'Open when your staff aren\u2019t',
+    desc: 'Members buy at 5am and after close. The club earns around the clock.',
+  },
 ]
 
 export function GymOpportunity() {
   return (
     <Slide padded={false} glow={false}>
-      <SideMedia src="Europa/Bright-Blue_The-Gym-Group_Connected-Retail_Photo_12.jpg" side="right" position="center 35%" />
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', zIndex: 3, maxWidth: '50%', padding: '96px 60px 96px 140px' }}>
+      {/* Cover-grade veil: the machine screens are bright right where the copy sits. */}
+      <SideMedia src="Europa/Bright-Blue_The-Gym-Group_Connected-Retail_Photo_12.jpg" side="right" position="center 35%" veil={coverVeil} />
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', zIndex: 3, maxWidth: '52%', padding: '96px 60px 96px 140px' }}>
         <div>
-          <motion.div variants={riseIn}><Eyebrow>The opportunity</Eyebrow></motion.div>
-          <motion.h2 variants={riseIn} style={{ ...h2Style, fontSize: 68 }}>
-            The opportunity for <GradientText>gym operators.</GradientText>
+          <motion.div variants={riseIn}><Eyebrow>For club owners</Eyebrow></motion.div>
+          <motion.h2 variants={riseIn} style={{ ...h2Style, fontSize: 72 }}>
+            New revenue.<br /><GradientText>No additional cost.</GradientText>
           </motion.h2>
-          <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column', gap: 22 }}>
-            {GYM_OPPORTUNITY.map((b, i) => (
-              <motion.div key={i} variants={riseIn} style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+
+          <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 26 }}>
+            {GYM_OPPORTUNITY.map((b) => (
+              <motion.div key={b.title} variants={riseIn} style={{ display: 'flex', alignItems: 'flex-start', gap: 22 }}>
                 <IconChip icon={b.icon} size={64} tone="gradient" />
-                <span style={{ fontSize: 26, color: colors.textMuted, maxWidth: 560, lineHeight: 1.35 }}>{b.text}</span>
+                <div style={{ maxWidth: 560 }}>
+                  <div style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 28 }}>{b.title}</div>
+                  <div style={{ fontSize: 21, color: colors.textMuted, marginTop: 6, lineHeight: 1.4 }}>{b.desc}</div>
+                </div>
               </motion.div>
             ))}
           </div>
-          <motion.p variants={riseIn} style={{ marginTop: 36, color: colors.cyan, fontWeight: 700, fontSize: 24, fontFamily: font.heading, maxWidth: 560, lineHeight: 1.35 }}>
-            New retail and media revenue — with less pressure on in-club teams.
+
+          <motion.p variants={riseIn} style={{ marginTop: 40, color: colors.cyan, fontWeight: 700, fontSize: 26, fontFamily: font.heading, maxWidth: 600, lineHeight: 1.35 }}>
+            You keep running the club. We run the retail.
           </motion.p>
         </div>
       </div>

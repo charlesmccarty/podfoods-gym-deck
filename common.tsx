@@ -7,7 +7,7 @@ import { colors, font, gradient, radius } from './src/theme'
 // language is inherited from the Bright.Blue agency deck: near-black stage,
 // blue-to-cyan gradient accents, Nunito headings on DM Sans body copy.
 
-export const FOOTER = 'Bright.Blue \u00d7 Gyms \u00b7 Connected Retail'
+export const FOOTER = 'Bright.Blue \u00d7 Health & Fitness \u00b7 Connected Retail'
 
 export function BrandLogo({ style }: { style?: CSSProperties }) {
   return <img src="brand/bb-logo.png" alt="Bright.Blue" style={{ height: 46, width: 'auto', display: 'block', ...style }} />
