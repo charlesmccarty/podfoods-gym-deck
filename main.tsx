@@ -11,16 +11,13 @@ import {
 } from './slides'
 import {
   ConsumerShift, Fragmented, Imagine, Anywhere, MediaConverts, RealTime,
-  BrightBlue, IntegratedPlatform, PlanBookReport, OpportunityForBrands,
+  BrightBlue, IntegratedPlatform, PlanBookReport,
 } from './opening'
+import { GymOffering, GymNetwork, UnitEconomics, GymOpportunity } from './gym'
 import { Europa, Hyperion, Blinx, Callisto } from './machines'
 
 /**
- * Bright.Blue x Pod Foods — Building the Future of Connected Retail.
- *
- * Every slide is authored against a fixed 1920x1080 canvas and scaled as a
- * single unit by SlideStage, so the deck holds its exact composition from a
- * projector down to a phone.
+ * Bright.Blue × Gyms — Connected Retail, Built for Health & Fitness.
  */
 const slides: ReactNode[] = [
   <Cover />,
@@ -33,6 +30,8 @@ const slides: ReactNode[] = [
   <Journey />,
   <BrightBlue />,
   <IntegratedPlatform />,
+  <GymOffering />,
+  <GymNetwork />,
   <Europa />,
   <Hyperion />,
   <Blinx />,
@@ -41,7 +40,8 @@ const slides: ReactNode[] = [
   <Intelligence />,
   <Payments />,
   <RevenueStreams />,
-  <OpportunityForBrands />,
+  <UnitEconomics />,
+  <GymOpportunity />,
   <Close />,
 ]
 

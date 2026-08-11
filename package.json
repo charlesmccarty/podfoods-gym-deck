@@ -1,8 +1,8 @@
 {
-  "name": "podfoods-deck",
+  "name": "podfoods-gym-deck",
   "private": true,
   "version": "2.0.0",
-  "description": "Bright.Blue x Pod Foods - Building the Future of Connected Retail",
+  "description": "Bright.Blue × Gyms — Connected Retail, Built for Health & Fitness",
   "type": "module",
   "scripts": {
     "dev": "vite",
